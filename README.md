@@ -36,3 +36,26 @@ Test only in isolation using synthetic accounts. Before any authorized release, 
 - `refresh` requires the project and deployment scopes and an explicit host network rule. The host retains the last successful seven-day snapshot, at most 20 entries. Check its age after a failure. No event reads or writes run in the background.
 
 Missing build duration or commit metadata means unknown. Compare GitHub only by repository and full commit with the user's separate authorization. Under partial coverage, state the observed scope and page limit. A restricted, offline, unavailable or rate-limited response is not an empty history. Wait at least the returned retry interval. Recheck selection and grants before retrying an interrupted read.
+
+## Review a deployment
+
+In an authorized synthetic workspace, bind **Vercel deployments** and **Recent builds and failures** to the same connector. Enter the approved account/project selector in the View. Check its identity, select Production, seven days and Failures, then read the deployments. Copy an exact deployment ID before changing fields. Enter that ID for a separate, reviewed diagnosis. To continue a list, copy its next cursor into the matching field and keep the same selection and filters. Clear that cursor for a new search.
+
+The Widget requires a single bound project. It queries the latest deployment and the latest failure independently over seven days and opens the matching View. It never fetches events. The Widget's scalar controls resolve response metadata before row values. Presentation 4 also validates those fields against the row shape, so the deployment schema mirrors their types as optional fields. The host supplies them on the envelope.
+
+Select **Review Vercel failures** and grant the connector to ask “Which Production deployments failed in the last seven days? Include the UTC range and full commits.” For a diagnosis, ask about one specific deployment ID. The model receives approved projections. Confirm data use before allowing cloud processing or onward sharing.
+
+### 中文使用说明
+
+正式连接仍待 OAuth 授权，请勿输入令牌。隔离测试时，将组件添加到领域，按账户或团队和项目 ID 授权。界面填写已授权的组合 ID，先核对项目，再选择环境、时间和构建状态。翻页请沿用同一查询的下一页游标。需要诊断时，复制单条部署 ID，单独确认读取分类事件。无权、断网、限流或未返回耗时均不能按零处理。小组件独立展示近七天最近部署和最近失败，不查原始日志。
+
+聊天中选择“汇总 Vercel 部署失败”，可问“近七天生产环境有哪些失败？请标明来源、UTC 时间范围和完整提交哈希。”另行确认后才能使用其他服务或对外分享。停用领域或撤销授权后请停止查询。卸载不会删除 Vercel 数据、已保存的报告、聊天或宿主审计记录。
+
+### Native preview
+
+With an isolated debug executable in `AIDES_DESKTOP`, repeat for normal, empty, denied and error states. English is the default and final fallback. Add optional locales under component/locales without changing operation values or permissions.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" preview component views/panel.json normal - en
+node "$AIDES_COMPONENT_CLI" preview component widgets/recent.json normal test/fixtures/recent.json zh-Hans
+~~~

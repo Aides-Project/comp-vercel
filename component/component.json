@@ -31,5 +31,41 @@
       "name": "Vercel project",
       "entry": "connector/vercel.json"
     }
+  ],
+  "views": [
+    {
+      "id": "panel",
+      "name": "Vercel deployments",
+      "entry": "views/panel.json",
+      "requires": [
+        "connector:vercel"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "recent",
+      "name": "Recent builds and failures",
+      "entry": "widgets/recent.json",
+      "requires": [
+        "connector:vercel"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "diagnose",
+      "name": "Review Vercel failures",
+      "aliases": [
+        "Vercel 失败摘要",
+        "查看过去七天的部署失败",
+        "诊断构建失败",
+        "Weekly deployment failures"
+      ],
+      "entry": "skills/diagnose/SKILL.md",
+      "requires": [
+        "connector:vercel"
+      ]
+    }
   ]
 }

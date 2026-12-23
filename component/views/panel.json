@@ -1,0 +1,427 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.panel.name",
+  "accessibility": "@l10n:panel.a11y",
+  "state": {
+    "resource": "",
+    "days": "7",
+    "environment": "all",
+    "state": "all",
+    "id": "",
+    "domaincursor": "",
+    "deploycursor": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "project",
+      "name": "@l10n:action.project",
+      "operation": "project",
+      "input": {
+        "resource": "$state.resource"
+      }
+    },
+    {
+      "id": "deployments",
+      "name": "@l10n:action.deployments",
+      "operation": "deployments",
+      "input": {
+        "resource": "$state.resource",
+        "days": "$state.days",
+        "environment": "$state.environment",
+        "state": "$state.state",
+        "cursor": "$state.deploycursor"
+      }
+    },
+    {
+      "id": "events",
+      "name": "@l10n:action.events",
+      "operation": "events",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "domains",
+      "name": "@l10n:action.domains",
+      "operation": "domains",
+      "input": {
+        "resource": "$state.resource",
+        "cursor": "$state.domaincursor"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:access"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:scope"
+    },
+    {
+      "type": "input",
+      "id": "resource",
+      "title": "@l10n:field.resource",
+      "required": true
+    },
+    {
+      "type": "button",
+      "title": "@l10n:action.project",
+      "action": "project"
+    },
+    {
+      "type": "result",
+      "action": "project",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "project",
+        "resource",
+        "source",
+        "asOf",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "project": {
+          "label": "@l10n:field.project"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:filters",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "environment",
+              "title": "@l10n:field.environment",
+              "required": true,
+              "options": [
+                "all",
+                "production",
+                "preview"
+              ],
+              "optionLabels": [
+                "@l10n:option.environment.vall",
+                "@l10n:option.environment.vproduction",
+                "@l10n:option.environment.vpreview"
+              ]
+            },
+            {
+              "type": "picker",
+              "id": "days",
+              "title": "@l10n:window",
+              "required": true,
+              "options": [
+                "1",
+                "7",
+                "30"
+              ],
+              "optionLabels": [
+                "@l10n:option.days.v1",
+                "@l10n:option.days.v7",
+                "@l10n:option.days.v30"
+              ]
+            },
+            {
+              "type": "picker",
+              "id": "state",
+              "title": "@l10n:field.state",
+              "required": true,
+              "options": [
+                "all",
+                "ERROR"
+              ],
+              "optionLabels": [
+                "@l10n:option.state.vall",
+                "@l10n:option.state.vERROR"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "id": "deploycursor",
+          "title": "@l10n:deploycursor",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.deployments",
+          "action": "deployments"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:withheld"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:limits"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:diagnosis",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:projection"
+        },
+        {
+          "type": "input",
+          "id": "id",
+          "title": "@l10n:field.id",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.events",
+          "action": "events"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "events",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "project",
+        "resource",
+        "source",
+        "asOf",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "project": {
+          "label": "@l10n:field.project"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "events",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "created",
+        "type",
+        "category"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "created": {
+          "label": "@l10n:field.created"
+        },
+        "type": {
+          "label": "@l10n:field.type"
+        },
+        "category": {
+          "label": "@l10n:field.category"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "deployments",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "project",
+        "resource",
+        "source",
+        "asOf",
+        "start",
+        "end",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "project": {
+          "label": "@l10n:field.project"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "deployments",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "environment",
+        "state",
+        "created",
+        "durationMs",
+        "repository",
+        "commit"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "environment": {
+          "label": "@l10n:field.environment"
+        },
+        "state": {
+          "label": "@l10n:field.state"
+        },
+        "created": {
+          "label": "@l10n:field.created"
+        },
+        "durationMs": {
+          "label": "@l10n:field.durationMs"
+        },
+        "repository": {
+          "label": "@l10n:field.repository"
+        },
+        "commit": {
+          "label": "@l10n:field.commit"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:domains",
+      "children": [
+        {
+          "type": "input",
+          "id": "domaincursor",
+          "title": "@l10n:domaincursor",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:action.domains",
+          "action": "domains"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "domains",
+      "itemsKey": "summary",
+      "fields": [
+        "status",
+        "project",
+        "resource",
+        "source",
+        "asOf",
+        "next",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "project": {
+          "label": "@l10n:field.project"
+        },
+        "resource": {
+          "label": "@l10n:field.resource"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "asOf": {
+          "label": "@l10n:field.asOf"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "domains",
+      "itemsKey": "items",
+      "fields": [
+        "name",
+        "verified"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "verified": {
+          "label": "@l10n:field.verified"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:status"
+    }
+  ]
+}

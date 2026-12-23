@@ -1,0 +1,312 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:widget.recent.name",
+  "accessibility": "@l10n:widget.a11y",
+  "state": {},
+  "target": "panel",
+  "dataSources": [
+    {
+      "id": "recent",
+      "name": "@l10n:latest",
+      "operation": "deployments",
+      "input": {
+        "days": "7",
+        "environment": "all",
+        "state": "all"
+      }
+    },
+    {
+      "id": "failed",
+      "name": "@l10n:failed",
+      "operation": "deployments",
+      "input": {
+        "days": "7",
+        "environment": "all",
+        "state": "ERROR"
+      }
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:period"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:latest",
+      "children": [
+        {
+          "type": "text",
+          "source": "recent",
+          "fields": [
+            "title"
+          ],
+          "accessibility": "@l10n:field.title"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.state"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "state"
+              ],
+              "accessibility": "@l10n:field.state"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.id"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "id"
+              ],
+              "accessibility": "@l10n:field.id"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.created"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "created"
+              ],
+              "accessibility": "@l10n:field.created"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.status"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "status"
+              ],
+              "accessibility": "@l10n:field.status"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.resource"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "resource"
+              ],
+              "accessibility": "@l10n:field.resource"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.asOf"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "asOf"
+              ],
+              "accessibility": "@l10n:field.asOf"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.retryAfter"
+            },
+            {
+              "type": "text",
+              "source": "recent",
+              "fields": [
+                "retryAfter"
+              ],
+              "accessibility": "@l10n:field.retryAfter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:failed",
+      "children": [
+        {
+          "type": "text",
+          "source": "failed",
+          "fields": [
+            "title"
+          ],
+          "accessibility": "@l10n:field.title"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.state"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "state"
+              ],
+              "accessibility": "@l10n:field.state"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.id"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "id"
+              ],
+              "accessibility": "@l10n:field.id"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.created"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "created"
+              ],
+              "accessibility": "@l10n:field.created"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.status"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "status"
+              ],
+              "accessibility": "@l10n:field.status"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.resource"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "resource"
+              ],
+              "accessibility": "@l10n:field.resource"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.asOf"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "asOf"
+              ],
+              "accessibility": "@l10n:field.asOf"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.retryAfter"
+            },
+            {
+              "type": "text",
+              "source": "failed",
+              "fields": [
+                "retryAfter"
+              ],
+              "accessibility": "@l10n:field.retryAfter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:gaps"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:access"
+    }
+  ]
+}

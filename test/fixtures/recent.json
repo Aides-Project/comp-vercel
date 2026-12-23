@@ -1,0 +1,59 @@
+{
+  "recent": {
+    "status": "ok",
+    "source": "Vercel · deployments",
+    "resource": "team_A/prj_Example",
+    "project": "sample",
+    "asOf": "2026-01-08T12:00:00Z",
+    "items": [
+      {
+        "id": "dpl_Ready",
+        "title": "sample · preview",
+        "detail": "READY · 2026-01-07T01:00:00Z · dpl_Ready",
+        "created": "2026-01-07T01:00:00Z",
+        "environment": "preview",
+        "state": "READY",
+        "repository": "demo/sample",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "durationMs": 5000
+      },
+      {
+        "id": "dpl_Error",
+        "title": "sample · production",
+        "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+        "created": "2026-01-07T00:00:00Z",
+        "environment": "production",
+        "state": "ERROR",
+        "repository": "demo/sample",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "durationMs": 5000
+      }
+    ],
+    "start": "2026-01-01T12:00:00Z",
+    "end": "2026-01-08T12:00:00Z",
+    "timezone": "UTC"
+  },
+  "failed": {
+    "status": "ok",
+    "source": "Vercel · deployments",
+    "resource": "team_A/prj_Example",
+    "project": "sample",
+    "asOf": "2026-01-08T12:00:00Z",
+    "items": [
+      {
+        "id": "dpl_Error",
+        "title": "sample · production",
+        "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+        "created": "2026-01-07T00:00:00Z",
+        "environment": "production",
+        "state": "ERROR",
+        "repository": "demo/sample",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "durationMs": 5000
+      }
+    ],
+    "start": "2026-01-01T12:00:00Z",
+    "end": "2026-01-08T12:00:00Z",
+    "timezone": "UTC"
+  }
+}
