@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "minAidesVersion": "0.8.0",
   "license": "MIT",
-  "description": "Read Vercel project and domain status. Live connections await authorized OAuth.",
+  "description": "Inspect Vercel projects, domains and deployments. Live access awaits authorized OAuth.",
   "keywords": [
     "Vercel",
     "project",
@@ -13,7 +13,17 @@
     "domains",
     "项目",
     "团队",
-    "域名"
+    "域名",
+    "deployment",
+    "build failure",
+    "preview",
+    "production",
+    "commit",
+    "部署",
+    "构建失败",
+    "预览环境",
+    "生产环境",
+    "提交"
   ],
   "connectors": [
     {

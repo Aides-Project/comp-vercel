@@ -375,6 +375,673 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "id": "deployments",
+      "name": "Read Vercel deployments",
+      "aliases": [
+        "查看 Vercel 部署与构建失败"
+      ],
+      "description": "Read up to 20 deployments for one approved project. Use days 1, 7 or 30 (UTC) and state ERROR for failures. Compare full commits only.",
+      "connection": "vercel",
+      "resources": [
+        "project"
+      ],
+      "availability": [
+        "agent",
+        "view",
+        "widget"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "vercel"
+        }
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "days": {
+            "type": "string",
+            "enum": [
+              "1",
+              "7",
+              "30"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "all",
+              "production",
+              "preview"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "all",
+              "ERROR"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 15
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "offline"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Vercel · deployments"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 15
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "timezone": {
+            "type": "string",
+            "enum": [
+              "UTC"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "production",
+                    "preview",
+                    "custom",
+                    "unknown"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "READY",
+                    "ERROR",
+                    "CANCELED",
+                    "BUILDING",
+                    "INITIALIZING",
+                    "QUEUED",
+                    "BLOCKED",
+                    "UNKNOWN"
+                  ]
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "repository": {
+                  "type": "string",
+                  "maxLength": 140
+                },
+                "commit": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "durationMs": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "title",
+                "detail",
+                "id",
+                "environment",
+                "state",
+                "created",
+                "repository",
+                "commit"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "offline"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "Vercel · deployments"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "format": "resource",
+                  "minLength": 1,
+                  "maxLength": 202
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 15
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "timezone": {
+                  "type": "string",
+                  "enum": [
+                    "UTC"
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "project",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "project",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "events",
+      "name": "Inspect a deployment diagnosis",
+      "aliases": [
+        "按需查看脱敏构建事件"
+      ],
+      "description": "Only after the user requests diagnosis for a specific deployment ID. Returns up to 20 classified events, never raw logs.",
+      "connection": "vercel",
+      "resources": [
+        "project"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "vercel"
+        }
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "id": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "offline"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Vercel · events"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "command",
+                    "deployment-state",
+                    "exit",
+                    "fatal",
+                    "stderr",
+                    "stdout"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "build step",
+                    "state change",
+                    "memory limit",
+                    "timeout",
+                    "missing dependency",
+                    "type error",
+                    "syntax error",
+                    "compilation failed",
+                    "access denied",
+                    "test failure",
+                    "fatal error",
+                    "process exit",
+                    "withheld"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "detail",
+                "id",
+                "created",
+                "type",
+                "category"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "offline"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "Vercel · events"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "format": "resource",
+                  "minLength": 1,
+                  "maxLength": 202
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "project",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "project",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "refresh",
+      "name": "Refresh deployment snapshot",
+      "aliases": [
+        "刷新部署快照"
+      ],
+      "description": "Refresh a seven-day snapshot for one selected project only with an authorized network rule.",
+      "connection": "vercel",
+      "resources": [
+        "project"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "sync",
+        "action": "refresh",
+        "profile": {
+          "id": "vercel"
+        }
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "offline"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Vercel · refresh"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 15
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "timezone": {
+            "type": "string",
+            "enum": [
+              "UTC"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "production",
+                    "preview",
+                    "custom",
+                    "unknown"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "READY",
+                    "ERROR",
+                    "CANCELED",
+                    "BUILDING",
+                    "INITIALIZING",
+                    "QUEUED",
+                    "BLOCKED",
+                    "UNKNOWN"
+                  ]
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "repository": {
+                  "type": "string",
+                  "maxLength": 140
+                },
+                "commit": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "durationMs": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "title",
+                "detail",
+                "id",
+                "environment",
+                "state",
+                "created",
+                "repository",
+                "commit"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "project",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      }
     }
   ]
 }

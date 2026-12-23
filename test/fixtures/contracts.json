@@ -93,6 +93,679 @@
   },
   {
     "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "resource": "team_A/prj_Example",
+      "days": "7",
+      "state": "ERROR",
+      "environment": "production"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · deployments",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        }
+      ],
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "widget",
+    "input": {
+      "days": "7"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "partial",
+      "source": "Vercel · deployments",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        }
+      ],
+      "next": "101",
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "resource": "team_A/prj_Example"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "Vercel · refresh",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [],
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "type": "stderr",
+          "category": "missing dependency",
+          "title": "missing dependency",
+          "detail": "stderr · 2026-01-07T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "view",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "restricted",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "view",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "unavailable",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "view",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "days": "31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "days": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "environment": "custom"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "state": "READY"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "target": "production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "deploy": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "type": "stderr",
+          "category": "missing dependency",
+          "title": "missing dependency",
+          "detail": "stderr · 2026-01-07T00:00:00Z",
+          "raw": "blocked"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "type": "stderr",
+          "category": "missing dependency",
+          "title": "missing dependency",
+          "detail": "stderr · 2026-01-07T00:00:00Z",
+          "payload": {}
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "type": "stderr",
+          "category": "untrusted",
+          "title": "missing dependency",
+          "detail": "stderr · 2026-01-07T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Error"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · events",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "type": "script",
+          "category": "missing dependency",
+          "title": "missing dependency",
+          "detail": "stderr · 2026-01-07T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · deployments",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000,
+          "env": {}
+        }
+      ],
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · deployments",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": -1
+        }
+      ],
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · deployments",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "secret",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        }
+      ],
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · deployments",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        },
+        {
+          "id": "dpl_Error",
+          "title": "sample · production",
+          "detail": "ERROR · 2026-01-07T00:00:00Z · dpl_Error",
+          "created": "2026-01-07T00:00:00Z",
+          "environment": "production",
+          "state": "ERROR",
+          "repository": "demo/sample",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "durationMs": 5000
+        }
+      ],
+      "start": "2026-01-01T12:00:00Z",
+      "end": "2026-01-08T12:00:00Z",
+      "timezone": "UTC"
+    }
+  },
+  {
+    "connector": "vercel",
     "operation": "project",
     "caller": "agent",
     "input": {},
@@ -228,6 +901,233 @@
     "connector": "vercel",
     "operation": "domains",
     "caller": "agent",
+    "input": {
+      "resource": 33
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "agent",
+    "input": {
+      "resource": 33
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Demo"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "view",
+    "input": {
+      "id": "dpl_Demo"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "widget",
+    "input": {
+      "id": "dpl_Demo"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "automation",
+    "input": {
+      "id": "dpl_Demo"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "script",
+    "input": {
+      "id": "dpl_Demo"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Demo",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Demo",
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Demo",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "events",
+    "caller": "agent",
+    "input": {
+      "id": "dpl_Demo",
+      "resource": 33
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "refresh",
+    "caller": "automation",
     "input": {
       "resource": 33
     },

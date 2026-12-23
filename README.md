@@ -28,3 +28,11 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Test only in isolation using synthetic accounts. Before any authorized release, review the provider agreement and registered scopes, repeat the checks on a clean checkout and verify the ZIP and its digest. Production installations require the signed official catalog.
+
+## Deployment checks
+
+- `deployments` adds `deployments.read`. Select all environments, Production or Preview and a rolling 1, 7 or 30 days in UTC. Filter failures with `ERROR`. Keep cancellations and custom or unknown environments distinct. A READY build does not prove live traffic.
+- `events` adds `events.read`. For a chosen deployment ID only, request up to 20 recent [build events](https://vercel.com/docs/rest-api/deployments/get-deployment-events). The host checks membership first and classifies events. It discards free text and commands. Withheld or absent diagnostics cannot establish a cause.
+- `refresh` requires the project and deployment scopes and an explicit host network rule. The host retains the last successful seven-day snapshot, at most 20 entries. Check its age after a failure. No event reads or writes run in the background.
+
+Missing build duration or commit metadata means unknown. Compare GitHub only by repository and full commit with the user's separate authorization. Under partial coverage, state the observed scope and page limit. A restricted, offline, unavailable or rate-limited response is not an empty history. Wait at least the returned retry interval. Recheck selection and grants before retrying an interrupted read.
