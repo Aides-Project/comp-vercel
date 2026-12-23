@@ -1,12 +1,25 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "vercel",
+  "name": "Vercel",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "description": "Read Vercel project and domain status. Live connections await authorized OAuth.",
+  "keywords": [
+    "Vercel",
+    "project",
+    "team",
+    "domains",
+    "项目",
+    "团队",
+    "域名"
+  ],
+  "connectors": [
+    {
+      "id": "vercel",
+      "name": "Vercel project",
+      "entry": "connector/vercel.json"
+    }
   ]
 }

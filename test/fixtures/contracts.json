@@ -1,0 +1,236 @@
+[
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {
+      "resource": "team_A/prj_Example"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · project",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "prj_Example",
+          "name": "sample",
+          "title": "sample",
+          "detail": "team_A/prj_Example"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example",
+      "cursor": "123"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified"
+        }
+      ],
+      "next": "99"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {
+      "cursor": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · project",
+      "resource": "team_A/prj_Example",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [],
+      "secret": "forbidden"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "project",
+    "caller": "agent",
+    "input": {
+      "resource": 33
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "agent",
+    "input": {
+      "resource": 33
+    },
+    "expect": "deny"
+  }
+]

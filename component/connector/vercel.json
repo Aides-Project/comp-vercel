@@ -1,0 +1,380 @@
+{
+  "connections": [
+    {
+      "id": "vercel",
+      "origin": "https://api.vercel.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "project",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "project",
+      "name": "Verify Vercel project",
+      "aliases": [
+        "核对 Vercel 项目"
+      ],
+      "description": "Verify the bound account ID/project ID pair. Never select by name or ask for a token.",
+      "connection": "vercel",
+      "resources": [
+        "project"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "vercel"
+        }
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "offline"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Vercel · project"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "detail",
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "offline"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "Vercel · project"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "format": "resource",
+                  "minLength": 1,
+                  "maxLength": 202
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "project",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "project",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "domains",
+      "name": "List project domains",
+      "aliases": [
+        "查询项目域名验证状态"
+      ],
+      "description": "Read domain verification for one bound project. Reuse next as cursor only for that project.",
+      "connection": "vercel",
+      "resources": [
+        "project"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "vercel"
+        }
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 15
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable",
+              "offline"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Vercel · domains"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 1,
+            "maxLength": 202
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 15
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "verified": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "title",
+                "detail",
+                "id",
+                "name",
+                "verified"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable",
+                    "offline"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "Vercel · domains"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "format": "resource",
+                  "minLength": 1,
+                  "maxLength": 202
+                },
+                "project": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 15
+                }
+              },
+              "required": [
+                "status",
+                "source",
+                "resource",
+                "project",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "source",
+          "resource",
+          "project",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
