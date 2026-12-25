@@ -28,14 +28,13 @@
     "operation": "domains",
     "caller": "view",
     "input": {
-      "resource": "team_A/prj_Example",
-      "cursor": "123"
+      "resource": "team_A/prj_Example/sample.test"
     },
     "expect": "accept",
     "output": {
       "status": "ok",
       "source": "Vercel · domains",
-      "resource": "team_A/prj_Example",
+      "resource": "team_A/prj_Example/sample.test",
       "project": "sample",
       "asOf": "2026-01-08T12:00:00Z",
       "items": [
@@ -47,29 +46,49 @@
           "detail": "Verified"
         }
       ],
-      "next": "99"
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
     }
   },
   {
     "connector": "vercel",
     "operation": "domains",
-    "caller": "agent",
-    "input": {},
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
     "expect": "accept",
     "output": {
       "status": "rateLimited",
       "source": "Vercel · domains",
-      "resource": "team_A/prj_Example",
+      "resource": "team_A/prj_Example/sample.test",
       "project": "sample",
       "asOf": "2026-01-08T12:00:00Z",
       "items": [],
-      "retryAfter": 17
+      "retryAfter": 17,
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z",
+          "retryAfter": 17
+        }
+      ]
     }
   },
   {
     "connector": "vercel",
     "operation": "domains",
-    "caller": "agent",
+    "caller": "view",
     "input": {
       "cursor": 100
     },
@@ -840,7 +859,7 @@
     "operation": "domains",
     "caller": "agent",
     "input": {},
-    "expect": "accept"
+    "expect": "deny"
   },
   {
     "connector": "vercel",
@@ -873,7 +892,7 @@
   {
     "connector": "vercel",
     "operation": "domains",
-    "caller": "agent",
+    "caller": "view",
     "input": {
       "url": "https://example.invalid"
     },
@@ -882,7 +901,7 @@
   {
     "connector": "vercel",
     "operation": "domains",
-    "caller": "agent",
+    "caller": "view",
     "input": {
       "token": "forbidden"
     },
@@ -891,7 +910,7 @@
   {
     "connector": "vercel",
     "operation": "domains",
-    "caller": "agent",
+    "caller": "view",
     "input": {
       "method": "POST"
     },
@@ -900,7 +919,7 @@
   {
     "connector": "vercel",
     "operation": "domains",
-    "caller": "agent",
+    "caller": "view",
     "input": {
       "resource": 33
     },
@@ -1132,5 +1151,358 @@
       "resource": 33
     },
     "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test",
+      "cursor": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test",
+      "next": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test",
+      "domain": "other.test"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test",
+      "resources": [
+        "team_A/prj_Example/sample.test"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example/sample.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ],
+      "next": "123"
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example/sample.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z",
+          "next": "123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example/sample.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified"
+        },
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example/sample.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified",
+          "verification": []
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example/sample.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "other"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/prj_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.test"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/prj_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.test",
+          "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.test",
+          "verified": true,
+          "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.test",
+          "detail": "Verified"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/prj_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/prj_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.testa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/prj_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddd.testa",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": true,
+          "title": "sample.test",
+          "detail": "Verified"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "vercel",
+    "operation": "deployments",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test",
+      "cursor": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "vercel",
+    "operation": "domains",
+    "caller": "view",
+    "input": {
+      "resource": "team_A/prj_Example/sample.test"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "Vercel · domains",
+      "resource": "team_A/prj_Example/sample.test",
+      "project": "sample",
+      "asOf": "2026-01-08T12:00:00Z",
+      "items": [
+        {
+          "id": "sample.test",
+          "name": "sample.test",
+          "verified": false,
+          "title": "sample.test",
+          "detail": "Unverified"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "Vercel · domains",
+          "resource": "team_A/prj_Example/sample.test",
+          "project": "sample",
+          "asOf": "2026-01-08T12:00:00Z"
+        }
+      ]
+    }
   }
 ]

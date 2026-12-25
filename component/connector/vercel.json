@@ -18,7 +18,7 @@
       "aliases": [
         "核对 Vercel 项目"
       ],
-      "description": "Verify the bound account ID/project ID pair. Never select by name or ask for a token.",
+      "description": "Check team membership and project ownership for the bound team ID/project ID. Live reads require a reviewed Vercel connection in the View.",
       "connection": "vercel",
       "resources": [
         "project"
@@ -47,7 +47,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           }
         },
         "required": [],
@@ -78,7 +78,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "project": {
             "type": "string",
@@ -147,7 +147,7 @@
                   "type": "string",
                   "format": "resource",
                   "minLength": 1,
-                  "maxLength": 202
+                  "maxLength": 456
                 },
                 "project": {
                   "type": "string",
@@ -187,17 +187,16 @@
     },
     {
       "id": "domains",
-      "name": "List project domains",
+      "name": "Check one project domain",
       "aliases": [
         "查询项目域名验证状态"
       ],
-      "description": "Read domain verification for one bound project. Reuse next as cursor only for that project.",
+      "description": "Check the exact domain in the approved team ID/project ID/domain selection. Requires separate domain access. No domain listing or DNS access.",
       "connection": "vercel",
       "resources": [
         "project"
       ],
       "availability": [
-        "agent",
         "view"
       ],
       "effects": [
@@ -220,11 +219,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
-          },
-          "cursor": {
-            "type": "string",
-            "maxLength": 15
+            "maxLength": 456
           }
         },
         "required": [],
@@ -255,7 +250,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "project": {
             "type": "string",
@@ -269,27 +264,29 @@
             "type": "integer",
             "minimum": 0
           },
-          "next": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 15
-          },
           "items": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 253
                 },
                 "detail": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "Verified",
+                    "Unverified"
+                  ]
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 253
                 },
                 "name": {
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 253
                 },
                 "verified": {
                   "type": "boolean"
@@ -304,7 +301,7 @@
               ],
               "additionalProperties": false
             },
-            "maxItems": 20
+            "maxItems": 1
           },
           "summary": {
             "type": "array",
@@ -333,7 +330,7 @@
                   "type": "string",
                   "format": "resource",
                   "minLength": 1,
-                  "maxLength": 202
+                  "maxLength": 456
                 },
                 "project": {
                   "type": "string",
@@ -346,11 +343,6 @@
                 "retryAfter": {
                   "type": "integer",
                   "minimum": 0
-                },
-                "next": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 15
                 }
               },
               "required": [
@@ -382,7 +374,7 @@
       "aliases": [
         "查看 Vercel 部署与构建失败"
       ],
-      "description": "Read up to 20 deployments for one approved project. Use days 1, 7 or 30 (UTC) and state ERROR for failures. Compare full commits only.",
+      "description": "Read up to 20 deployments for one approved project. Use days 1, 7 or 30 (UTC) and state ERROR for failures. Compare full commits only. Live reads are limited to the View.",
       "connection": "vercel",
       "resources": [
         "project"
@@ -412,7 +404,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "days": {
             "type": "string",
@@ -470,7 +462,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "project": {
             "type": "string",
@@ -571,7 +563,7 @@
                   "type": "string",
                   "format": "resource",
                   "minLength": 1,
-                  "maxLength": 202
+                  "maxLength": 456
                 },
                 "asOf": {
                   "type": "string",
@@ -623,7 +615,7 @@
                   "type": "string",
                   "format": "resource",
                   "minLength": 1,
-                  "maxLength": 202
+                  "maxLength": 456
                 },
                 "project": {
                   "type": "string",
@@ -686,7 +678,7 @@
       "aliases": [
         "按需查看脱敏构建事件"
       ],
-      "description": "Only after the user requests diagnosis for a specific deployment ID. Returns up to 20 classified events, never raw logs.",
+      "description": "Only after the user requests diagnosis for a specific deployment ID. Returns up to 20 classified events, never raw logs. Live reads are limited to the View.",
       "connection": "vercel",
       "resources": [
         "project"
@@ -715,7 +707,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "id": {
             "type": "string",
@@ -753,7 +745,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "project": {
             "type": "string",
@@ -854,7 +846,7 @@
                   "type": "string",
                   "format": "resource",
                   "minLength": 1,
-                  "maxLength": 202
+                  "maxLength": 456
                 },
                 "project": {
                   "type": "string",
@@ -898,7 +890,7 @@
       "aliases": [
         "刷新部署快照"
       ],
-      "description": "Refresh a seven-day snapshot for one selected project only with an authorized network rule.",
+      "description": "Synthetic tests only. Live background refresh is unavailable.",
       "connection": "vercel",
       "resources": [
         "project"
@@ -926,7 +918,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           }
         },
         "required": [],
@@ -957,7 +949,7 @@
             "type": "string",
             "format": "resource",
             "minLength": 1,
-            "maxLength": 202
+            "maxLength": 456
           },
           "project": {
             "type": "string",
@@ -1058,7 +1050,7 @@
                   "type": "string",
                   "format": "resource",
                   "minLength": 1,
-                  "maxLength": 202
+                  "maxLength": 456
                 },
                 "asOf": {
                   "type": "string",

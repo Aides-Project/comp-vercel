@@ -10,7 +10,6 @@
     "environment": "all",
     "state": "all",
     "id": "",
-    "domaincursor": "",
     "deploycursor": ""
   },
   "dataSources": [],
@@ -49,8 +48,7 @@
       "name": "@l10n:action.domains",
       "operation": "domains",
       "input": {
-        "resource": "$state.resource",
-        "cursor": "$state.domaincursor"
+        "resource": "$state.resource"
       }
     }
   ],
@@ -353,10 +351,8 @@
       "title": "@l10n:domains",
       "children": [
         {
-          "type": "input",
-          "id": "domaincursor",
-          "title": "@l10n:domaincursor",
-          "required": false
+          "type": "text",
+          "text": "@l10n:domainScope"
         },
         {
           "type": "button",
@@ -375,7 +371,6 @@
         "resource",
         "source",
         "asOf",
-        "next",
         "retryAfter"
       ],
       "columns": {
@@ -393,9 +388,6 @@
         },
         "asOf": {
           "label": "@l10n:field.asOf"
-        },
-        "next": {
-          "label": "@l10n:field.next"
         },
         "retryAfter": {
           "label": "@l10n:field.retryAfter"

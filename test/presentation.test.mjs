@@ -48,7 +48,15 @@ test('View filters and event selection are explicit. Each action displays its sc
     assert.equal(c.options.length,c.optionLabels.length)
     assert.equal(ops.deployments[f],'$state.'+f)
   }
-  assert.notEqual(ops.deployments.cursor,ops.domains.cursor)
+  assert.equal(ops.deployments.cursor,'$state.deploycursor')
+  assert.deepEqual(ops.domains,{resource:'$state.resource'})
+  assert.doesNotMatch(JSON.stringify([view,en,zh]),/domaincursor/i)
+  assert.ok(controls.find(n => n.action==='deployments' && n.itemsKey==='summary').fields.includes('next'))
+  assert.ok(!controls.find(n => n.action==='domains' && n.itemsKey==='summary').fields.includes('next'))
+  for (const locale of [en,zh]) {
+    assert.ok(locale.scope.includes('team_A/prj_Example'))
+    assert.ok(locale.domainScope.includes('team_A/prj_Example/sample.test'))
+  }
   assert.equal(ops.events.id,'$state.id')
   for (const f of ['id','resource']) assert.ok(controls.find(n => n.id === f).required)
 })

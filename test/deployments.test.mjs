@@ -11,7 +11,7 @@ test('The deployment surface has no write, raw log or automation escape', () => 
     assert.equal(op.execution.action,op === refresh ? 'refresh' : 'read')
     assert.equal(op.execution.capability,op === refresh ? 'sync' : 'service')
     assert.deepEqual(op.availability,op === refresh ? ['automation'] :
-      op === deployments ? ['agent','view','widget'] : ['agent','view'])
+      op === deployments ? ['agent','view','widget'] : op === operations.domains ? ['view'] : ['agent','view'])
     for (const shape of [op.input,op.output,op.output.properties.items.items]) {
       assert.equal(shape.additionalProperties,false)
       assert.doesNotMatch(Object.keys(shape.properties).join(' '),/token|command|url|payload|raw|secret|logs/i)
