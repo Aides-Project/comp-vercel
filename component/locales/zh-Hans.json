@@ -1,13 +1,13 @@
 {
   "component.name": "Vercel",
-  "component.description": "只读查看 Vercel 项目、域名和部署。正式连接等待 OAuth 授权。",
+  "component.description": "查看单个 Vercel 团队项目、已选域名和部署。真实数据访问须先获得 API 准入。",
   "connector.vercel.name": "Vercel 项目",
-  "skill.diagnose.name": "汇总 Vercel 部署失败",
+  "skill.diagnose.name": "汇总 Vercel 部署失败（仅测试数据）",
   "view.panel.name": "Vercel 部署",
-  "widget.recent.name": "最近部署与失败",
-  "access": "正式连接尚待 Vercel OAuth 批准。请勿输入令牌。",
+  "widget.recent.name": "最近部署与失败（仅测试数据）",
+  "access": "未经批准，Vercel API 访问保持禁用。仅登录无法读取项目。请勿输入令牌。",
   "empty": "暂无记录，请查看查询状态。",
-  "error": "请检查 OAuth 是否可用、项目权限和网络连接。",
+  "error": "请在「设置 → 账户」中查看 API 准入和连接状态。核对团队、项目及权限后再试。",
   "status": "仅 empty 表示没有匹配记录。partial 或有下一页表示结果有限。rateLimited 时请等待，restricted 时请核对权限，offline 时请恢复网络。unavailable 表示数据暂不可用。",
   "binding": "连接",
   "scope": "按绑定内容输入团队 ID 和项目 ID，例如 team_A/prj_Example。若已绑定域名，请一并填写。",
@@ -57,6 +57,9 @@
   "failed": "最近失败",
   "field.title": "项目与环境",
   "gaps": "partial 可能遗漏记录，仅 empty 表示没有匹配项。",
-  "widget.a11y": "所选项目近七天的最近部署与失败",
-  "domainScope": "请单独授权并指定一个完整域名，例如 team_A/prj_Example/sample.test。不能使用通配符或网址。"
+  "widget.a11y": "仅使用合成测试数据，显示已选项目近七天的最近部署与失败。",
+  "domainScope": "请单独授权并指定一个完整域名，例如 team_A/prj_Example/sample.test。不能使用通配符或网址。",
+  "setup": "请在「设置 → 账户」中查看可用状态。启用后，通过 Vercel 登录，在当前领域绑定一个团队项目。",
+  "permissions": "先授权读取项目。域名与部署需分别授权，诊断还需授权读取事件。",
+  "widget.unavailable": "小组件暂不支持读取真实数据。请在 Vercel 组件页面核对已获准的连接。"
 }

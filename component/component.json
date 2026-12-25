@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "minAidesVersion": "0.8.0",
   "license": "MIT",
-  "description": "Inspect Vercel projects, domains and deployments. Live access awaits authorized OAuth.",
+  "description": "Check one Vercel team project, its selected domain and deployments. Live access requires API approval.",
   "keywords": [
     "Vercel",
     "project",
@@ -45,7 +45,7 @@
   "widgets": [
     {
       "id": "recent",
-      "name": "Recent builds and failures",
+      "name": "Recent builds and failures (test data only)",
       "entry": "widgets/recent.json",
       "requires": [
         "connector:vercel"
@@ -55,7 +55,7 @@
   "skills": [
     {
       "id": "diagnose",
-      "name": "Review Vercel failures",
+      "name": "Review Vercel failures (test data only)",
       "aliases": [
         "Vercel 失败摘要",
         "查看过去七天的部署失败",

@@ -95,3 +95,24 @@ test('CLI discovers a partial third locale without a manifest change', {skip:!pr
   assert.ok(report.locales.coverage.fr.missing.includes('access'))
   assert.deepEqual(report.locales.unused,[])
 })
+
+test('The View explains API approval and separate grants without exposing a credential field', () => {
+  assert.equal(manifest.description,en['component.description'])
+  assert.equal(manifest.skills[0].name,en['skill.diagnose.name'])
+  assert.equal(manifest.widgets[0].name,en['widget.recent.name'])
+  assert.deepEqual(flatten(view.layout).filter(n=>n.type==='input').map(n=>n.id),['resource','deploycursor','id'])
+  for (const key of ['access','setup','permissions']) assert.ok(view.layout.some(n=>n.text==='@l10n:'+key))
+  assert.match(en.access,/disabled without approval/)
+  assert.match(zh.access,/未经批准.*禁用/)
+  assert.match(en.setup,/Settings → Accounts/)
+  assert.match(zh.setup,/设置 → 账户/)
+  assert.match(en.permissions,/domain.*deployment.*event/)
+  assert.match(zh.permissions,/域名.*部署.*事件/)
+  assert.equal(widget.layout[1].text,'@l10n:widget.unavailable')
+  assert.match(en['widget.unavailable'],/disabled/)
+  assert.match(zh['widget.unavailable'],/暂不支持/)
+  const skill = readFileSync(new URL('../component/'+manifest.skills[0].entry,import.meta.url),'utf8')
+  for (const phrase of ['Live Vercel access from Chat is disabled','Never query domains','synthetic data']) {
+    assert.ok(skill.includes(phrase),phrase)
+  }
+})

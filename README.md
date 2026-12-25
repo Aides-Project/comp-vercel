@@ -1,15 +1,17 @@
 # Vercel for Aides
 
-Read a selected project's identity and domain verification. **Live access is unavailable.** The host has no approved Vercel OAuth registration and refuses manual credentials. Never paste a token into Aides. See the [Vercel API Terms](https://vercel.com/legal/api-terms) before considering registration, data use or distribution.
+**Live access is disabled pending API approval.** Signing in alone grants no project access. A reviewed host registration, an official installation and an explicit binding are required. Never enter a personal token, shared secret or custom endpoint. See the [Vercel API Terms](https://vercel.com/legal/api-terms) before considering registration, data use or distribution.
 
 ## Scope and retention
 
-In a disposable test host with a synthetic grant, enable this installation in one Area and bind its connector to a single selected account and project. A selector pairs an account or team ID and a project ID, such as `team_A/prj_Example`. Use the personal ID only for an individually owned project. Use the actual team ID for team projects. Names never authorize access. Bind another account separately. Stop on ambiguity or revocation.
+1. Check Vercel in **Settings → Accounts**. If the host has no approved registration, stop. When enabled, use the Vercel sign-in flow. The host verifies the user. Never supply an account ID as proof of identity.
+2. In one Area, bind one connection to one exact team and project, such as `team_A/prj_Example`. For domain checks select one domain explicitly, such as `team_A/prj_Example/sample.test`. Use the entire bound value in the View for every check. Never substitute a name, personal ID or another team's project.
+3. Start with `project.read`. The host verifies team membership and project ownership on each request. For `domains`, additionally grant `domains.read` and use a binding with a domain. The response shows verification for that single domain. There is no domain list, cursor, DNS record or challenge text. Verification alone cannot confirm live traffic.
+4. Use only approved operations in the interactive View. Live calls from Chat, the Widget and background rules are disabled. Signing in again cannot bypass missing API approval. Stop on ambiguity, identity change or revocation.
 
-- `project` requires `project.read`. Check the returned selector against the selection.
-- `domains` adds `domains.read`. Each page has at most 20 names. Use only the returned next cursor within that selection. Stop on a repeated cursor or a scope change.
+Team and project ID suffixes contain 1–96 ASCII letters or digits. The optional domain consists of lowercase ASCII DNS labels, with a maximum of 253 bytes. No wildcards, URLs, ports or trailing dots. The full selection is at most 456 bytes. Select a new binding for another resource. Never convert a previous project-wide scope into a domain grant. Older clients without the reviewed host route cannot perform live reads.
 
-All service requests go through the host to https://api.vercel.com. No custom origin, scripts, mutations or package storage. Revoking a binding or removing this component does not delete Vercel data, saved reports, chat history or host audit records. There is no dataset to migrate. Preserve the previous installation on failed upgrade and recheck grants before restoring it.
+Service reads go through the host to https://api.vercel.com. No custom origin, scripts, mutations or package storage. Disconnect in Accounts and check the remote revocation result. Revoking a binding or removing this component does not delete Vercel data, saved reports, chat history or host audit records. There is no dataset to migrate. Preserve the previous installation on failed upgrade and recheck grants before restoring it.
 
 ## Development
 
@@ -29,27 +31,29 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 
 Test only in isolation using synthetic accounts. Before any authorized release, review the provider agreement and registered scopes, repeat the checks on a clean checkout and verify the ZIP and its digest. Production installations require the signed official catalog.
 
-## Deployment checks
+## Optional deployment checks
+
+Each additional capability requires host approval and separate permission on the connection and binding.
 
 - `deployments` adds `deployments.read`. Select all environments, Production or Preview and a rolling 1, 7 or 30 days in UTC. Filter failures with `ERROR`. Keep cancellations and custom or unknown environments distinct. A READY build does not prove live traffic.
-- `events` adds `events.read`. For a chosen deployment ID only, request up to 20 recent [build events](https://vercel.com/docs/rest-api/deployments/get-deployment-events). The host checks membership first and classifies events. It discards free text and commands. Withheld or absent diagnostics cannot establish a cause.
-- `refresh` requires the project and deployment scopes and an explicit host network rule. The host retains the last successful seven-day snapshot, at most 20 entries. Check its age after a failure. No event reads or writes run in the background.
+- `events` requires both `deployments.read` and `events.read`. For a chosen deployment ID only, request up to 20 recent [build events](https://vercel.com/docs/rest-api/deployments/get-deployment-events). The host checks membership first and classifies events. It discards free text and commands. Withheld or absent diagnostics cannot establish a cause.
+- Only deployment results support pagination. Use the returned next cursor with the same binding and filters. Clear the cursor for a new query and stop on a repeated cursor.
 
 Missing build duration or commit metadata means unknown. Compare GitHub only by repository and full commit with the user's separate authorization. Under partial coverage, state the observed scope and page limit. A restricted, offline, unavailable or rate-limited response is not an empty history. Wait at least the returned retry interval. Recheck selection and grants before retrying an interrupted read.
 
-## Review a deployment
+## Isolated examples
 
-In an authorized synthetic workspace, bind **Vercel deployments** and **Recent builds and failures** to the same connector. Enter the approved account/project selector in the View. Check its identity, select Production, seven days and Failures, then read the deployments. Copy an exact deployment ID before changing fields. Enter that ID for a separate, reviewed diagnosis. To continue a list, copy its next cursor into the matching field and keep the same selection and filters. Clear that cursor for a new search.
+In a disposable workspace with synthetic fixtures, check the bound team project, select Production, seven days and Failures, then read the deployments. Use the exact ID of one listed deployment for a separate diagnosis. Check that selecting a second account or Area does not inherit access.
 
-The Widget requires a single bound project. It queries the latest deployment and the latest failure independently over seven days and opens the matching View. It never fetches events. The Widget's scalar controls resolve response metadata before row values. Presentation 4 also validates those fields against the row shape, so the deployment schema mirrors their types as optional fields. The host supplies them on the envelope.
-
-Select **Review Vercel failures** and grant the connector to ask “Which Production deployments failed in the last seven days? Include the UTC range and full commits.” For a diagnosis, ask about one specific deployment ID. The model receives approved projections. Confirm data use before allowing cloud processing or onward sharing.
+The Widget, Chat Skill and `refresh` declarations remain for compatibility with isolated host tests only. The Widget queries the latest deployment and latest failure independently over seven days. The Skill uses synthetic failure examples. The fixture refresh uses an explicit test network rule for a bounded snapshot. These declarations do not authorize live traffic, models or background processing.
 
 ### 中文使用说明
 
-正式连接仍待 OAuth 授权，请勿输入令牌。隔离测试时，将组件添加到领域，按账户或团队和项目 ID 授权。界面填写已授权的组合 ID，先核对项目，再选择环境、时间和构建状态。翻页请沿用同一查询的下一页游标。需要诊断时，复制单条部署 ID，单独确认读取分类事件。无权、断网、限流或未返回耗时均不能按零处理。小组件独立展示近七天最近部署和最近失败，不查原始日志。
+Vercel API 尚未获准，真实连接保持禁用。仅登录无法获得业务权限。请在「设置 → 账户」查看可用状态，不要输入个人令牌、共享机密或自定义网址。启用后通过 Vercel 登录，在当前领域绑定一个团队项目，例如 `team_A/prj_Example`。项目读取会校验团队成员身份及项目归属。
 
-聊天中选择“汇总 Vercel 部署失败”，可问“近七天生产环境有哪些失败？请标明来源、UTC 时间范围和完整提交哈希。”另行确认后才能使用其他服务或对外分享。停用领域或撤销授权后请停止查询。卸载不会删除 Vercel 数据、已保存的报告、聊天或宿主审计记录。
+查看域名验证状态需单独授权并绑定一个明确域名，例如 `team_A/prj_Example/sample.test`。每次查询都要沿用完整绑定值。旧项目授权不会自动获得域名权限。不能查询域名列表、翻页或读取 DNS 记录。部署查询另行授权，仅部署列表支持翻页。诊断还须取得事件权限并指定单条部署 ID。数据缺失、无权、断网和限流都不能按零处理。
+
+真实查询仅限经批准的交互式组件页面。聊天、小组件与后台刷新仅供隔离合成测试。撤销授权后请停止查询，断开连接时核对平台撤销结果。卸载不会删除 Vercel 数据、已保存的报告、聊天或宿主审计记录。
 
 ### Native preview
 

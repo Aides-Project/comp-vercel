@@ -32,6 +32,14 @@
   "layout": [
     {
       "type": "text",
+      "text": "@l10n:access"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:widget.unavailable"
+    },
+    {
+      "type": "text",
       "text": "@l10n:period"
     },
     {
@@ -303,10 +311,6 @@
     {
       "type": "text",
       "text": "@l10n:gaps"
-    },
-    {
-      "type": "text",
-      "text": "@l10n:access"
     }
   ]
 }
