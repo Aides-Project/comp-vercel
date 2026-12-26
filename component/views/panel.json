@@ -4,6 +4,20 @@
   "errorState": "@l10n:error",
   "title": "@l10n:view.panel.name",
   "accessibility": "@l10n:panel.a11y",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "vercel",
+      "operation": "deployments",
+      "layout": "list",
+      "fields": [
+        "items.title",
+        "items.state",
+        "items.id",
+        "items.created"
+      ]
+    }
+  ],
   "state": {
     "resource": "",
     "days": "7",
@@ -60,6 +74,10 @@
     {
       "type": "text",
       "text": "@l10n:access"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:chat.credit"
     },
     {
       "type": "text",

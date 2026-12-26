@@ -6,7 +6,7 @@ import cases from './fixtures/contracts.json' with {type:'json'}
 
 test('The host alone controls the Vercel origin and project selector', () => {
   assert.equal(manifest.id,'vercel')
-  assert.equal(manifest.minAidesVersion,'0.8.0')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
   assert.deepEqual(connector.connections,[{id:'vercel',origin:'https://api.vercel.com'}])
   assert.deepEqual(connector.resources,[{id:'project',type:'resource'}])
   for (const op of connector.operations) {

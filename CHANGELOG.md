@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Added
+
+- Preview one project's synthetic deployments in a read-only Chat list with localized build states, deployment IDs and UTC creation times. Requires Aides 0.8.3 or later. Live Chat access remains disabled.
+
 ### Changed
 
 - Restrict project reads to one team project and domain checks to a single explicitly granted domain. Remove domain pagination. Live access remains disabled pending API review.

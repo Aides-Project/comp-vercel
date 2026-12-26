@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "vercel",
   "name": "Vercel",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "license": "MIT",
   "description": "Check one Vercel team project, its selected domain and deployments. Live access requires API approval.",
   "keywords": [

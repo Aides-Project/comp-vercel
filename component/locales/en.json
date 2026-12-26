@@ -6,7 +6,7 @@
   "view.panel.name": "Vercel deployments",
   "widget.recent.name": "Recent builds and failures (test data only)",
   "access": "Vercel API access is disabled without approval. Sign-in alone does not grant access. Do not enter a token.",
-  "empty": "No entries to show. Check the response status.",
+  "empty": "No entries to show. Only an empty response confirms there are no matches.",
   "error": "Check API approval and your connection in Settings → Accounts. Verify the team, project and permissions before retrying.",
   "status": "Only empty means no matches. For partial results, check coverage. On rateLimited, wait for the retry interval. On restricted, check access. On offline, reconnect. Unavailable data is unknown.",
   "binding": "Connection",
@@ -61,5 +61,14 @@
   "domainScope": "Requires separate permission and one exact domain, such as team_A/prj_Example/sample.test. No wildcards or URLs.",
   "setup": "Check availability in Settings → Accounts. When enabled, sign in with Vercel and bind one team project in this Area.",
   "permissions": "Start with project access. Grant domain and deployment access separately. Diagnostics also require event access.",
-  "widget.unavailable": "Live Widget reads are disabled. Use the Vercel View to check an approved connection."
+  "widget.unavailable": "Live Widget reads are disabled. Use the Vercel View to check an approved connection.",
+  "chat.credit": "Vercel · Chat previews use synthetic test data only. Live reads from Chat are disabled.",
+  "ui.state.READY": "Ready",
+  "ui.state.ERROR": "Failed",
+  "ui.state.CANCELED": "Canceled",
+  "ui.state.BUILDING": "Building",
+  "ui.state.INITIALIZING": "Initializing",
+  "ui.state.QUEUED": "Queued",
+  "ui.state.BLOCKED": "Blocked",
+  "ui.state.UNKNOWN": "Unknown"
 }
